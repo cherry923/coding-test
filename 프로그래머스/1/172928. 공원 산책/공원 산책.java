@@ -3,55 +3,65 @@ import java.util.*;
 class Solution {
     public int[] solution(String[] park, String[] routes) {
         int[] answer = {};
-        int x=0;
-        int y=0;
         int h = park.length;
         int w = park[0].length();
-     
-        for(int i=0; i < park.length; i++){
-            int idx = park[i].indexOf("S");
-            
-            if(idx != -1){
-                y=i;
-                x=idx;
-                break;
+        
+        int x=0;
+        int y=0;
+        
+        for(int i=0;  i<h; i++){
+            for(int j=0; j<w; j++){
+                if(park[i].charAt(j) == 'S'){
+                    x=i;
+                    y=j;
+                }
             }
-          
         }
         
-        Map<String, int[]> dirMap = new HashMap<>();
-        dirMap.put("N", new int[]{-1, 0});
-        dirMap.put("S", new int[]{1, 0});
-        dirMap.put("W", new int[]{0, -1});
-        dirMap.put("E", new int[]{0, 1});
+
         
         for(String route : routes){
-            String[] inf = route.split(" ");
-            String dir = inf[0];
-            int loc = Integer.parseInt(inf[1]);
+                int nx=x;
+        int ny=y;
+            String[] arr = route.split(" ");
             
-            int dy = dirMap.get(dir)[0];
-            int dx = dirMap.get(dir)[1];
-        
-            int nx=x;
-            int ny=y;
-            boolean valid = true;
+            String direction = arr[0];
+            boolean possible = true;
             
-            for (int i = 0; i < loc; i++) {
-                nx += dx;
-                ny += dy;
-
-                if (nx < 0 || ny < 0 || nx >= w || ny >= h || park[ny].charAt(nx) == 'X'){
-                    valid = false;
+            for(int i=0; i<Integer.parseInt(arr[1]); i++){
+            
+                switch(direction){
+                    
+                    case "E":
+                        ny++;
+                        break;
+                    case "S":
+                        nx++;
+                        break;
+                    case "N":
+                        nx--;
+                        break;
+                    case "W":
+                        ny--;
+                        break;
+                }
+                if(nx < 0 || nx >= h || ny < 0 || ny >= w){
+                    possible = false;
+                    break;
+                }
+                
+                if(park[nx].charAt(ny) == 'X'){
+                    possible = false;
                     break;
                 }
             }
-
-            if (valid) {
-                x = nx;
-                y = ny;
+            
+            if(possible){
+                x=nx;
+                y=ny;
             }
         }
-            return new int[]{y, x};
+     
+            return new int[]{x, y};
     }
 }
